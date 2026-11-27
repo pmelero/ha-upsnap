@@ -6,6 +6,12 @@ from typing import Final
 
 DOMAIN: Final = "upsnap"
 
+# Dashboard card shipped in the www folder of the integration.
+CARD_URL_PATH: Final = f"/{DOMAIN}_static"
+CARD_FILENAME: Final = "upsnap-card.js"
+DATA_CARD_STATIC: Final = f"{DOMAIN}_card_static"
+DATA_CARD_URL: Final = f"{DOMAIN}_card_url"
+
 CONF_PENDING_TIMEOUT: Final = "pending_timeout"
 
 # Polling is not configurable (Home Assistant guidelines): UpSnap pings the devices

@@ -27,6 +27,8 @@ them and see whether they are on, off, or still booting or shutting down.
 - Only the device fields the integration needs are requested from UpSnap:
   Wake-on-LAN and Sleep-on-LAN passwords and shutdown commands never reach Home
   Assistant.
+- A [dashboard card](#dashboard-card) for all your computers, loaded automatically:
+  nothing to download or add as a resource.
 - Re-authentication, reconfiguration (change URL or credentials without removing the
   integration) and diagnostics with credentials and addresses removed.
 - English and Spanish translations.
@@ -137,6 +139,33 @@ As Home Assistant recommends, the interval is not an option. To poll at another 
 turn off **Enable polling for changes** in the integration's system options and call
 `homeassistant.update_entity` on one of its entities from an automation.
 
+## Dashboard card
+
+The integration includes an **UpSnap** card. Home Assistant loads it with the
+integration, so there is nothing to download, copy to `www` or add as a dashboard
+resource, and it is updated together with the integration.
+
+Add it from the dashboard editor (**Add card** → **UpSnap**) or in YAML:
+
+```yaml
+type: custom:upsnap-card
+title: Computers      # optional
+entities:             # optional: all UpSnap computers if omitted
+  - switch.desktop
+  - switch.laptop
+confirm_off: true     # optional: ask before turning a computer off (default false)
+```
+
+- One row per computer with its name and power state, in the language of your
+  profile. The icon is green when on, grey when off and blinks orange while the
+  computer is turning on, turning off or restarting.
+- Tap a row to turn the computer on or off. Hold it (or right-click) to open its
+  details, where the Restart and Sleep buttons are.
+- Works in sections and masonry dashboards and has a visual editor.
+
+Right after installing or updating, reload the dashboard once (Ctrl+F5, or close and
+reopen the app) so the browser picks up the card.
+
 ## Examples
 
 Turn the desktop on when you arrive home:
@@ -179,8 +208,9 @@ features:
   - type: toggle
 ```
 
-Green when on, blinking orange while changing state (needs
-[button-card](https://github.com/custom-cards/button-card)):
+To style a single computer your own way instead of using the
+[UpSnap card](#dashboard-card): green when on, blinking orange while changing state
+(needs [button-card](https://github.com/custom-cards/button-card)):
 
 ```yaml
 type: custom:button-card

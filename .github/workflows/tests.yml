@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   lint:
-    name: Ruff
+    name: Lint
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -22,6 +22,8 @@ jobs:
       - run: pip install -r requirements_lint.txt
       - run: ruff check .
       - run: ruff format --check .
+      # The card ships as plain JavaScript without a build step: check its syntax.
+      - run: node --check custom_components/upsnap/www/upsnap-card.js
 
   pytest:
     name: Pytest (Home Assistant ${{ matrix.homeassistant }})
