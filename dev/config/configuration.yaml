@@ -1,0 +1,19 @@
+homeassistant:
+  name: UpSnap dev
+  time_zone: Europe/Madrid
+  country: ES
+  language: es
+  unit_system: metric
+  latitude: 40.4
+  longitude: -3.7
+  elevation: 650
+
+frontend:
+config:
+http:
+  server_port: 8123
+
+logger:
+  default: warning
+  logs:
+    custom_components.upsnap: debug

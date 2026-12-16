@@ -285,6 +285,9 @@ pre-commit install
 pytest --cov
 ```
 
+To try the integration and the card in a real Home Assistant with a fake UpSnap
+server, run `dev/run.sh` (see [dev/README.md](dev/README.md)).
+
 The CI runs the tests against the latest Home Assistant and against the oldest
 supported version (`.github/requirements-oldest-ha.txt`, Python 3.13), plus Ruff,
 hassfest and the HACS validation.
