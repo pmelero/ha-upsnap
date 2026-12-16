@@ -208,8 +208,9 @@ class UpsnapCard extends HTMLElement {
   }
 
   getGridOptions() {
-    const rows = Math.max(this._entityIds.length, 1) + (this._config && this._config.title ? 1 : 0);
-    return { columns: 6, min_columns: 3, rows, min_rows: 1 };
+    // A list, like the entities card: as wide as the section and as tall as its
+    // rows (a fixed number of grid rows would leave a gap under every computer).
+    return { columns: 12, min_columns: 6 };
   }
 
   _build() {
@@ -364,16 +365,39 @@ class UpsnapCard extends HTMLElement {
   }
 }
 
-if (!customElements.get("upsnap-card")) {
-  customElements.define("upsnap-card", UpsnapCard);
+function defineCard() {
+  if (window.customElements.get("upsnap-card")) return;
+  window.customElements.define("upsnap-card", UpsnapCard);
   window.customCards = window.customCards || [];
-  window.customCards.push({
-    type: "upsnap-card",
-    name: "UpSnap",
-    description: localize(document.querySelector("home-assistant")?.hass, "description"),
-    preview: true,
-    documentationURL: "https://github.com/pmelero/ha-upsnap#dashboard-card",
-  });
+  if (!window.customCards.some((card) => card.type === "upsnap-card")) {
+    window.customCards.push({
+      type: "upsnap-card",
+      name: "UpSnap",
+      description: localize(document.querySelector("home-assistant")?.hass, "description"),
+      preview: true,
+      documentationURL: "https://github.com/pmelero/ha-upsnap#dashboard-card",
+    });
+  }
   // eslint-disable-next-line no-console
   console.info(`%c UPSNAP-CARD %c ${CARD_VERSION} `, "color: white; background: #4caf50", "");
 }
+
+/**
+ * Define the card once the frontend has started.
+ *
+ * The integration loads this file next to the frontend's own bundle, and this
+ * small file usually runs first. Newer frontends (seen with 2026.10) then replace
+ * window.customElements with a scoped registry polyfill, which forgets anything
+ * defined before: the dashboard would report "Custom element doesn't exist".
+ * So wait until the frontend has defined <home-assistant> in the registry it
+ * uses. Loaded later (for example as a dashboard resource), it defines at once.
+ */
+function whenFrontendReady(callback) {
+  if (window.customElements.get("home-assistant")) {
+    callback();
+    return;
+  }
+  setTimeout(() => whenFrontendReady(callback), 50);
+}
+
+whenFrontendReady(defineCard);

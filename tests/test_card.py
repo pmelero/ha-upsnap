@@ -54,6 +54,10 @@ def test_card_file_is_shipped() -> None:
     assert match, "CARD_VERSION not found"
     assert match.group(1) == MANIFEST_VERSION
     assert 'customElements.define("upsnap-card"' in card
+    # Defined only after the frontend has replaced window.customElements with its
+    # scoped registry polyfill: defined before, the card would be lost.
+    assert "whenFrontendReady(defineCard);" in card
+    assert not re.search(r"^customElements\.define", card, re.MULTILINE)
     # Entity data must only reach the DOM through textContent.
     assert not re.search(r"\.(innerHTML|outerHTML)\b|insertAdjacentHTML", card)
 
