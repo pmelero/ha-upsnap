@@ -51,7 +51,7 @@ shutdown) show up in Home Assistant too.
 
 ## Requirements
 
-- UpSnap 4.x or 5.x (tested with 4.6; API checked against 5.7.3).
+- UpSnap 4.x or 5.x (tested with 4.6 and 5.7.5).
 - **Lazy ping** turned off in UpSnap's settings (see *Known limitations*).
 - Home Assistant 2024.12 or newer (the integration icon needs 2026.3 or newer).
 
@@ -253,7 +253,9 @@ styles:
   UpSnap user the Read permission on the devices. The devices are kept meanwhile.
 - **"Not allowed to power" errors**: give it the Power permission.
 - **Devices show as off although they are on**: turn off **Lazy ping** in UpSnap's
-  settings.
+  settings. If UpSnap runs as a plain binary (not in Docker) and its log says
+  `Privileged ping selected but NET_RAW capability not permitted`, start it with
+  `UPSNAP_PING_PRIVILEGED=false`.
 - **A device stays *turning on***: check that Wake-on-LAN works from the UpSnap web UI
   and that the device answers ping.
 - **A device does not turn off**: check its shutdown command in UpSnap; UpSnap runs it
